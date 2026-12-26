@@ -175,3 +175,36 @@ test('POST /api/inquiries persists wholesale and contact inquiries', async () =>
     db.close();
   }
 });
+
+test('Vercel serverless handler (api/index.mjs) serves catalog, slots, and bookings', async () => {
+  const { default: vercelApp } = await import('../api/index.mjs');
+  const srv = await new Promise((resolve) => {
+    const s = vercelApp.listen(0, () => resolve(s));
+  });
+  try {
+    const baseUrl = `http://127.0.0.1:${srv.address().port}`;
+    const catRes = await fetch(`${baseUrl}/api/catalog`);
+    assert.equal(catRes.status, 200);
+    const cat = await catRes.json();
+    assert.ok(cat.products.length >= 25);
+
+    const bookRes = await fetch(`${baseUrl}/api/bookings`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        bookingType: 'pickup',
+        customerName: 'Vercel Smoke Test',
+        phone: '0708 384 917',
+        preferredDate: '2026-12-30',
+        timeSlot: '08:30 - 09:30',
+        items: [{ productId: 'dairy-high-yield', packSize: '50 kg', quantity: 2 }],
+        paymentPreference: 'Pay at Pinewood Counter',
+      }),
+    });
+    assert.equal(bookRes.status, 201);
+    const created = await bookRes.json();
+    assert.match(created.booking.bookingRef, /^NB-\d{4}-\d+$/);
+  } finally {
+    srv.close();
+  }
+});

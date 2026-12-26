@@ -101,14 +101,14 @@ export function FeedsPage() {
         )}
       </div>
 
-      {/* Category Filter Pills */}
-      <div className="flex flex-wrap gap-2 mb-6">
+      {/* Category Filter Pills (Horizontal Swipe on Mobile, Wrap on Desktop) */}
+      <div className="flex overflow-x-auto no-scrollbar -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap gap-2 mb-6">
         {categories.map((cat) => (
           <button
             key={cat.id}
             type="button"
             onClick={() => handleCategoryChange(cat.id)}
-            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${
+            className={`shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${
               activeCategory === cat.id
                 ? 'bg-[#143627] text-white border-[#143627]'
                 : 'bg-white text-[#1C1917] border-[#E5DEC9] hover:border-[#143627]/40'
@@ -120,15 +120,15 @@ export function FeedsPage() {
       </div>
 
       {/* Search & Filter Bar */}
-      <div className="bg-white rounded-2xl border border-[#E5DEC9] p-4 mb-8 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+      <div className="bg-white rounded-2xl border border-[#E5DEC9] p-3.5 sm:p-4 mb-8 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-[#57534E] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by feed name, species (dairy, broiler, pig, tilapia, goat)..."
-            className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E5DEC9] text-sm focus:outline-none focus:border-[#143627]"
+            placeholder="Search by feed name or species..."
+            className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E5DEC9] text-base sm:text-sm focus:outline-none focus:border-[#143627]"
           />
           {query && (
             <button
@@ -142,8 +142,8 @@ export function FeedsPage() {
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#57534E]">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+          <div className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#57534E]">
             <Filter className="w-3.5 h-3.5" />
             Pack:
           </div>
@@ -151,24 +151,24 @@ export function FeedsPage() {
             aria-label="Filter by pack size"
             value={packFilter}
             onChange={(e) => setPackFilter(e.target.value as PackFilter)}
-            className="px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#E5DEC9] text-sm font-medium focus:outline-none focus:border-[#143627]"
+            className="w-full sm:w-auto px-3 py-2.5 sm:py-2 rounded-xl bg-[#FAF7F2] border border-[#E5DEC9] text-xs sm:text-sm font-medium focus:outline-none focus:border-[#143627]"
           >
-            <option value="all">All Pack Sizes</option>
-            <option value="small">Small Packs (2–25 kg / Litres)</option>
-            <option value="50kg">50 kg Standard Bags</option>
-            <option value="70kg">70 kg Farm Bags</option>
-            <option value="forage">Hay, Molasses & Raw Mill</option>
+            <option value="all">All Packs</option>
+            <option value="small">2–25 kg / Litres</option>
+            <option value="50kg">50 kg Bags</option>
+            <option value="70kg">70 kg Bags</option>
+            <option value="forage">Hay & Raw Mill</option>
           </select>
 
           <select
             aria-label="Sort products"
             value={sortMode}
             onChange={(e) => setSortMode(e.target.value as SortMode)}
-            className="px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#E5DEC9] text-sm font-medium focus:outline-none focus:border-[#143627]"
+            className="w-full sm:w-auto px-3 py-2.5 sm:py-2 rounded-xl bg-[#FAF7F2] border border-[#E5DEC9] text-xs sm:text-sm font-medium focus:outline-none focus:border-[#143627]"
           >
-            <option value="featured">Sort: Recommended</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
+            <option value="featured">Recommended</option>
+            <option value="price-asc">Price: Low–High</option>
+            <option value="price-desc">Price: High–Low</option>
           </select>
         </div>
       </div>

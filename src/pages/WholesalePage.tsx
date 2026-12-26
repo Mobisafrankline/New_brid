@@ -210,7 +210,33 @@ export function WholesalePage() {
             Nakuru County & Regional Delivery Tariffs
           </h2>
 
-          <div className="bg-white rounded-3xl border border-[#E5DEC9] overflow-hidden shadow-xs">
+          {/* Mobile Zone Cards */}
+          <div className="md:hidden space-y-3">
+            {zones.map((z) => (
+              <div
+                key={`${z.id}-m`}
+                className="bg-white rounded-2xl border border-[#E5DEC9] p-4 space-y-2 shadow-xs"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="font-bold text-sm text-[#143627]">{z.name}</div>
+                  <span className="shrink-0 inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F3F8F5] text-[#245741]">
+                    {z.freeAboveBags}+ FREE
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-xs text-[#57534E]">
+                  <span className="tabular-nums-mono">{z.distanceKm}</span>
+                  <span className="font-bold tabular-nums-mono text-sm text-[#1C1917]">
+                    {formatKes(z.feeKes)}
+                  </span>
+                </div>
+                <div className="text-xs text-[#57534E] pt-1 border-t border-[#F0EAE0]">
+                  {z.schedule}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden md:block bg-white rounded-3xl border border-[#E5DEC9] overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="bg-[#FAF7F2] border-b border-[#E5DEC9] text-xs uppercase text-[#57534E]">

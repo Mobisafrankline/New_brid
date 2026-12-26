@@ -36,19 +36,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1C1917]">
       {/* Top Location & Operations Strip */}
-      <div className="bg-[#0C2319] text-[#E7F0EB] text-xs border-b border-white/10 no-print">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <span className="inline-flex items-center gap-1.5 font-medium whitespace-nowrap">
+      <div className="bg-[#0C2319] text-[#E7F0EB] text-[11px] sm:text-xs border-b border-white/10 no-print">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-x-5 min-w-0">
+            <span className="inline-flex items-center gap-1.5 font-medium truncate">
               <MapPin className="w-3.5 h-3.5 text-[#EAB308] shrink-0" />
-              Pinewood (Industrial Area Corridor), Nakuru, Kenya
+              <span className="sm:hidden">Pinewood, Nakuru</span>
+              <span className="hidden sm:inline">Pinewood (Industrial Area Corridor), Nakuru, Kenya</span>
             </span>
             <span className="hidden md:inline-flex items-center gap-1.5 text-[#C7DAD0] whitespace-nowrap">
               <Clock className="w-3.5 h-3.5 text-[#EAB308] shrink-0" />
               Mon–Sat 7:30 AM – 6:30 PM • Sun 9:00 AM – 2:00 PM
             </span>
           </div>
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
             <a
               href="tel:+254708384917"
               className="inline-flex items-center gap-1.5 hover:text-white transition-colors font-semibold whitespace-nowrap"
@@ -68,18 +69,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       {/* Main Header */}
       <header className="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E5DEC9] no-print">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-3 shrink-0 group">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-2 sm:gap-4">
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 shrink-0 group min-w-0">
             <img
               src="/images/new-brid-badge.png"
               alt="New Brid Livestock & Agrovet logo"
-              className="w-11 h-11 rounded-full object-cover shadow-sm ring-2 ring-[#D99E32]/40 group-hover:scale-105 transition-transform shrink-0"
+              className="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover shadow-sm ring-2 ring-[#D99E32]/40 group-hover:scale-105 transition-transform shrink-0"
             />
             <div className="whitespace-nowrap">
-              <div className="font-serif-display text-lg sm:text-xl font-bold tracking-tight text-[#143627] leading-none">
+              <div className="font-serif-display text-base sm:text-xl font-bold tracking-tight text-[#143627] leading-none">
                 New Brid
               </div>
-              <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] font-semibold text-[#57534E] mt-0.5">
+              <div className="text-[9px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.14em] font-semibold text-[#57534E] mt-0.5">
                 Livestock & Agrovet
               </div>
             </div>
@@ -109,10 +110,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </nav>
 
           {/* Booking Basket + CTA */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <Link
               to="/book"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-sm font-bold shadow-sm transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap shrink-0"
             >
               {totalCartBags > 0 ? (
                 <>
@@ -125,7 +126,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               ) : (
                 <>
                   <CalendarCheck className="w-4 h-4 shrink-0" />
-                  <span>Book Slot</span>
+                  <span className="sm:hidden">Book</span>
+                  <span className="hidden sm:inline">Book Slot</span>
                 </>
               )}
             </Link>
@@ -133,7 +135,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="lg:hidden p-2 rounded-lg border border-[#E5DEC9] bg-white text-[#143627] hover:bg-[#F3EDE2]"
+              className="lg:hidden p-2 rounded-xl border border-[#E5DEC9] bg-white text-[#143627] hover:bg-[#F3EDE2]"
               aria-label="Toggle navigation menu"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -143,7 +145,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden border-t border-[#E5DEC9] bg-white px-4 py-4 shadow-lg">
+          <div className="lg:hidden border-t border-[#E5DEC9] bg-white px-4 py-4 shadow-lg max-h-[80vh] overflow-y-auto">
             <nav className="grid grid-cols-1 gap-1.5">
               {NAV_LINKS.map((link) => (
                 <NavLink
@@ -151,7 +153,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   to={link.to}
                   end={link.to === '/'}
                   className={({ isActive }) =>
-                    `px-4 py-2.5 rounded-xl text-sm font-semibold ${
+                    `px-4 py-3 rounded-xl text-sm font-semibold ${
                       isActive
                         ? 'bg-[#143627] text-white'
                         : 'text-[#1C1917] hover:bg-[#FAF7F2]'
@@ -162,6 +164,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 </NavLink>
               ))}
             </nav>
+            <div className="mt-4 pt-4 border-t border-[#F0EAE0] grid grid-cols-2 gap-2.5">
+              <Link
+                to="/book?tab=track"
+                className="py-2.5 px-3 rounded-xl bg-[#FAF7F2] border border-[#E5DEC9] text-center text-xs font-bold text-[#143627]"
+              >
+                Track Booking
+              </Link>
+              <a
+                href="tel:+254708384917"
+                className="py-2.5 px-3 rounded-xl bg-[#143627] text-center text-xs font-bold text-white"
+              >
+                Call 0708 384 917
+              </a>
+            </div>
           </div>
         )}
       </header>
@@ -174,7 +190,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 max-w-sm bg-[#143627] text-white px-4 py-3 rounded-xl shadow-xl border border-white/15 flex items-center gap-3 text-sm no-print"
+          className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:bottom-5 sm:right-5 z-50 sm:max-w-sm bg-[#143627] text-white px-4 py-3 rounded-xl shadow-xl border border-white/15 flex items-center gap-3 text-sm no-print"
         >
           <CheckCircle2 className="w-5 h-5 text-[#EAB308] shrink-0" />
           <span className="font-medium leading-snug">{toastMessage}</span>

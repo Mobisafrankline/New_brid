@@ -402,7 +402,7 @@ export function FeedingGuidesPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-7 bg-white rounded-3xl border border-[#E5DEC9] p-6 sm:p-8">
+        <div className="lg:col-span-7 bg-white rounded-3xl border border-[#E5DEC9] p-5 sm:p-8">
           <span className="text-xs font-bold uppercase tracking-widest text-[#B45309]">
             Standard Transition Schedule
           </span>
@@ -410,7 +410,24 @@ export function FeedingGuidesPage() {
             Poultry Phase Feeding Roadmap
           </h2>
 
-          <div className="overflow-x-auto">
+          {/* Mobile Card View */}
+          <div className="sm:hidden space-y-3">
+            {POULTRY_STAGES.map((row) => (
+              <div
+                key={`${row.stage}-m`}
+                className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E5DEC9] space-y-1.5"
+              >
+                <div className="font-bold text-sm text-[#143627]">{row.stage}</div>
+                <div className="text-sm text-[#1C1917] font-medium">{row.feed}</div>
+                <div className="flex flex-wrap justify-between gap-2 text-xs pt-1">
+                  <span className="tabular-nums-mono text-[#57534E]">{row.intake}</span>
+                  <span className="font-semibold text-[#245741]">{row.targetWeight}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden sm:block overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-[#E5DEC9] text-xs uppercase text-[#57534E]">

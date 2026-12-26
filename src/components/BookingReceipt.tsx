@@ -81,13 +81,33 @@ export function BookingReceipt({
           </div>
         )}
 
-        {/* Items Table */}
+        {/* Items Table (Desktop) & Stacked Cards (Mobile) */}
         {booking.items.length > 0 && (
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#57534E] mb-3">
               Reserved Feeds & Agrovet Items
             </h3>
-            <div className="border border-[#E5DEC9] rounded-2xl overflow-hidden">
+            <div className="sm:hidden space-y-2.5">
+              {booking.items.map((item) => (
+                <div
+                  key={`${item.productId}-${item.packSize}-m`}
+                  className="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E5DEC9] flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <div className="font-bold text-sm text-[#1C1917] leading-snug">
+                      {item.productName}
+                    </div>
+                    <div className="text-xs text-[#57534E] mt-0.5">
+                      {item.quantity} × {item.packSize}
+                    </div>
+                  </div>
+                  <div className="tabular-nums-mono font-bold text-sm text-[#143627] shrink-0">
+                    {formatKes(item.lineTotalKes)}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="hidden sm:block border border-[#E5DEC9] rounded-2xl overflow-hidden">
               <table className="w-full text-left text-sm">
                 <thead className="bg-[#FAF7F2] border-b border-[#E5DEC9] text-xs uppercase text-[#57534E]">
                   <tr>

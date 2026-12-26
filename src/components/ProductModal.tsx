@@ -44,10 +44,10 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
           </button>
         </div>
 
-        <div className="p-6 space-y-6">
-          <p className="text-[#1C1917] leading-relaxed">{product.shortDesc}</p>
+        <div className="p-4 sm:p-6 space-y-5 sm:space-y-6">
+          <p className="text-sm sm:text-base text-[#1C1917] leading-relaxed">{product.shortDesc}</p>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
             <div className="bg-[#FAF7F2] p-3.5 rounded-xl border border-[#E5DEC9]">
               <div className="text-[11px] uppercase tracking-wider text-[#57534E] font-semibold">
                 Analysis / Active
@@ -127,12 +127,12 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
-              <div className="inline-flex items-center border border-[#E5DEC9] rounded-xl bg-[#FAF7F2]">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+              <div className="inline-flex items-center justify-between sm:justify-start border border-[#E5DEC9] rounded-xl bg-[#FAF7F2]">
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
-                  className="p-2.5 hover:bg-[#EFE8D8] rounded-l-xl"
+                  className="p-3 sm:p-2.5 hover:bg-[#EFE8D8] rounded-l-xl"
                   aria-label="Decrease quantity"
                 >
                   <Minus className="w-4 h-4" />
@@ -141,7 +141,7 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.min(200, q + 1))}
-                  className="p-2.5 hover:bg-[#EFE8D8] rounded-r-xl"
+                  className="p-3 sm:p-2.5 hover:bg-[#EFE8D8] rounded-r-xl"
                   aria-label="Increase quantity"
                 >
                   <Plus className="w-4 h-4" />
@@ -154,7 +154,7 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
                   addToCart(product, currentPack.size, qty);
                   onClose();
                 }}
-                className="px-5 py-2.5 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white font-bold text-sm shadow-sm"
+                className="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white font-bold text-sm shadow-sm text-center"
               >
                 Add {formatKes(currentPack.priceKes * qty)}
               </button>

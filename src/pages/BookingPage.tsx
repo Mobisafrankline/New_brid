@@ -273,20 +273,20 @@ export function BookingPage() {
           </p>
         </div>
 
-        <div className="inline-flex p-1.5 rounded-2xl bg-[#EFE8D8] border border-[#E5DEC9] shrink-0">
+        <div className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex p-1.5 rounded-2xl bg-[#EFE8D8] border border-[#E5DEC9] shrink-0">
           <button
             type="button"
             onClick={() => {
               setActiveTab('new');
               setSearchParams({ tab: 'new' });
             }}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
+            className={`inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors ${
               activeTab === 'new'
                 ? 'bg-[#143627] text-white shadow-xs'
                 : 'text-[#57534E] hover:text-[#143627]'
             }`}
           >
-            <CalendarCheck className="w-4 h-4" />
+            <CalendarCheck className="w-4 h-4 shrink-0" />
             New Booking
           </button>
           <button
@@ -295,13 +295,13 @@ export function BookingPage() {
               setActiveTab('track');
               setSearchParams({ tab: 'track' });
             }}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
+            className={`inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors ${
               activeTab === 'track'
                 ? 'bg-[#143627] text-white shadow-xs'
                 : 'text-[#57534E] hover:text-[#143627]'
             }`}
           >
-            <Search className="w-4 h-4" />
+            <Search className="w-4 h-4 shrink-0" />
             Track & Manage
           </button>
         </div>
@@ -478,7 +478,7 @@ export function BookingPage() {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-3 self-end sm:self-center">
+                      <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto">
                         <div className="inline-flex items-center border border-[#E5DEC9] rounded-xl bg-[#FAF7F2]">
                           <button
                             type="button"

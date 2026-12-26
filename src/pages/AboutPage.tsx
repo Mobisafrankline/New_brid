@@ -118,7 +118,7 @@ export function AboutPage() {
       {/* Pinewood Location Schematic & Contact Info */}
       <section className="bg-white rounded-3xl border border-[#E5DEC9] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
         <div className="lg:col-span-7 p-6 sm:p-8 bg-[#F3EDE2]/60 border-b lg:border-b-0 lg:border-r border-[#E5DEC9]">
-          <div className="flex items-center justify-between gap-4 mb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-[#B45309]">
                 Depot Landmark Guide
@@ -131,7 +131,7 @@ export function AboutPage() {
               href="https://www.google.com/maps/search/Pinewood+Nakuru+Kenya"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#E5DEC9] text-xs font-bold text-[#143627] hover:bg-[#FAF7F2]"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#E5DEC9] text-xs font-bold text-[#143627] hover:bg-[#FAF7F2] self-start sm:self-auto"
             >
               Open Google Maps
               <ExternalLink className="w-3.5 h-3.5" />

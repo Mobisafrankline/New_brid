@@ -119,41 +119,41 @@ export function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#0C2319] via-[#0C2319]/90 to-[#0C2319]/55" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-24 lg:py-28">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[#FDE68A] text-xs font-bold uppercase tracking-wider mb-6">
-              <MapPin className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[#FDE68A] text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-5 sm:mb-6">
+              <MapPin className="w-3.5 h-3.5 shrink-0" />
               Pinewood, Nakuru, Kenya • Agrovet & Feed Depot
             </div>
 
-            <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08] mb-6">
+            <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] mb-5 sm:mb-6">
               Precision Livestock Feeds & Agrovet Care Built for Kenyan Farmers.
             </h1>
 
-            <p className="text-base sm:text-lg text-[#D8E6DF] leading-relaxed max-w-2xl mb-8">
+            <p className="text-sm sm:text-lg text-[#D8E6DF] leading-relaxed max-w-2xl mb-7 sm:mb-8">
               From 18% high-yield dairy meal and broiler starter crumbs to Boma Rhodes hay, mineral
               licks, and cold-chain vaccines — New Brid Livestock Feeds stocks every ration you need
               in Pinewood, Nakuru with express loading-bay & farm delivery booking.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <Link
                 to="/book"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white font-bold text-sm sm:text-base shadow-lg transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white font-bold text-sm sm:text-base shadow-lg transition-colors"
               >
                 <CalendarCheck className="w-5 h-5" />
                 Book Feeds or Vet Slot
               </Link>
               <Link
                 to="/feeds"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm sm:text-base transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm sm:text-base transition-colors"
               >
                 Browse All Kenyan Feeds
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/feeding-guides"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-[#FDE68A] hover:text-white font-semibold text-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-[#FDE68A] hover:text-white font-semibold text-sm transition-colors"
               >
                 <Calculator className="w-4 h-4" />
                 Calculate Herd Ration →

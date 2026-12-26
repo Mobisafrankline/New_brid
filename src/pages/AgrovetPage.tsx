@@ -62,17 +62,17 @@ export function AgrovetPage() {
               deficiencies are controlled. Visit our Pinewood Agrovet counter or book an
               on-farm Nakuru animal health & ration assessment.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
               <Link
                 to="/book?type=vet-consult"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white font-bold text-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white font-bold text-sm transition-colors"
               >
                 <CalendarCheck className="w-4 h-4" />
                 Book Vet / Agrovet Consultation
               </Link>
               <a
                 href="#agrovet-catalog"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition-colors"
               >
                 Browse Animal Health Supplies
               </a>
